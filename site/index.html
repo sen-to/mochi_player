@@ -91,8 +91,7 @@
                     "applicationSubCategory": "媒体库播放器",
                     "operatingSystem": "macOS 12.0 及以上、Windows x64",
                     "url": "https://sen-to.github.io/mochi_player/",
-                    "downloadUrl": "https://github.com/sen-to/mochi_player/actions",
-                    "softwareVersion": "开发预览",
+                    "downloadUrl": "https://github.com/sen-to/mochi_player/releases",
                     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
                     "isAccessibleForFree": true,
                     "offers": {
@@ -410,13 +409,13 @@
         <div class="download-heading">
             <img src="./assets/mochi_app_icon.svg" alt="" width="64" height="64" loading="lazy">
             <p class="eyebrow">
-                开发预览 · macOS &amp; Windows
+                macOS &amp; Windows
             </p>
             <h2>
-                今晚，真的看一部。
+                下载 Mochi Player
             </h2>
             <p>
-                下载 Mochi Player 开发预览，开始整理你已有的影片。
+                在 GitHub Releases 中选择对应平台的 ZIP。
             </p>
         </div>
         <div class="download-options">
@@ -432,14 +431,14 @@
                 <p>
                     macOS 12.0 及以上
                 </p>
-                <a class="button primary" href="https://github.com/sen-to/mochi_player/actions/workflows/macos.yml">
-                    获取 macOS 构建
+                <a class="button primary" href="https://github.com/sen-to/mochi_player/releases">
+                    查看 macOS 发布包
                     <span aria-hidden="true">
                 ↗
               </span>
                 </a>
                 <small>
-                    产物：mochi-player-macos
+                    解压后拖入「应用程序」。
                     <br>
                     临时签名，尚未公证。
                 </small>
@@ -455,21 +454,21 @@
                 <p>
                     x64 桌面版本
                 </p>
-                <a class="button secondary" href="https://github.com/sen-to/mochi_player/actions/workflows/windows.yml">
-                    获取 Windows 构建
+                <a class="button secondary" href="https://github.com/sen-to/mochi_player/releases">
+                    查看 Windows 发布包
                     <span aria-hidden="true">
                 ↗
               </span>
                 </a>
                 <small>
-                    产物：mochi-player-windows-x64
+                    完整解压后运行 mochi_player.exe。
                 </small>
             </article>
         </div>
         <p class="download-note">
-            尚无正式 Release。请登录 GitHub，在成功运行的 Artifacts 中下载，产物保留 14 天。
-            <br>
-            解压 Windows 产物后运行 mochi_player.exe；macOS 解压产物内的 ZIP 获取应用。
+            若还没有公开版本，可登录 GitHub 下载开发构建（保留 14 天）。
+            <a href="https://github.com/sen-to/mochi_player/actions/workflows/macos.yml">macOS CI</a> ·
+            <a href="https://github.com/sen-to/mochi_player/actions/workflows/windows.yml">Windows CI</a>
         </p>
     </section>
     <section class="faq wrap">

@@ -16,6 +16,7 @@
 | 修改播放 / 窗口 | [播放](architecture/playback.md)：目标解析、SMB 回源、资源所有权与退出 |
 | 修改语言 / 文案 | [本地化](architecture/localization.md) |
 | 构建与排障 | [macOS](guides/build-macos.md)、[Windows](guides/build-windows.md) |
+| 发布桌面版本 | [发布指南](guides/release.md) |
 | 查设计依据 | 下方 ADR 索引 |
 
 ## 文档职责与更新规则

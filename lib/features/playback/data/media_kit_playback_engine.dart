@@ -81,7 +81,7 @@ class MediaKitPlaybackEngine implements PlaybackEngine {
 
   @override
   Future<void> open(PlaybackTarget target, {Duration? start}) => _player.open(
-    kit.Media(target.url, httpHeaders: {'User-Agent': 'MochiPlayer/1.0.0', ...target.httpHeaders}, start: start),
+    kit.Media(target.url, httpHeaders: {'User-Agent': 'MochiPlayer', ...target.httpHeaders}, start: start),
     play: true,
   );
 

@@ -72,15 +72,12 @@ Mochi Player 是一款面向 macOS 与 Windows 的媒体库播放器。连接本
 
 ## 📥 下载与安装
 
-构建产物通过 GitHub Actions 提供：
+在 [GitHub Releases](https://github.com/sen-to/mochi_player/releases) 选择对应平台的 ZIP，版本变化见[更新日志](CHANGELOG.md)。
 
-1. 打开 [Windows CI](https://github.com/sen-to/mochi_player/actions/workflows/windows.yml)，选择最近一次成功的运行；
-2. 在页面底部的 **Artifacts** 区域下载 `mochi-player-windows-x64`；
-3. 解压后直接运行其中的 `mochi_player.exe`。
+- **macOS** 下载文件名以 `-macOS.zip` 结尾的包，解压后将 Mochi Player 拖入「应用程序」。当前使用临时签名，尚未公证。
+- **Windows x64** 下载文件名以 `-Windows-x64.zip` 结尾的包，完整解压后运行 `mochi_player.exe`，保留同目录的 DLL 和 `data`。
 
-macOS 构建见 [macOS CI](https://github.com/sen-to/mochi_player/actions/workflows/macos.yml)，下载 `mochi-player-macos` 后解压其中的 ZIP 获取应用。
-
-> 产物保留 14 天。macOS 产物使用临时签名，尚未公证。
+若还没有公开版本，可登录 GitHub，在 [macOS CI](https://github.com/sen-to/mochi_player/actions/workflows/macos.yml) 或 [Windows CI](https://github.com/sen-to/mochi_player/actions/workflows/windows.yml) 最近成功运行的 Artifacts 中下载开发构建。产物保留 14 天，macOS 需再解压内层 ZIP。
 
 ## 🚀 开始使用
 

@@ -1,0 +1,66 @@
+name: Draft release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check tag and release notes
+        run: |
+          version=$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+$/\1/p' pubspec.yaml)
+          test -n "$version"
+          test "$GITHUB_REF_NAME" = "v$version"
+          test "$(grep -m1 '^## ' CHANGELOG.md)" = "## $GITHUB_REF_NAME"
+
+  macos:
+    needs: validate
+    uses: ./.github/workflows/macos.yml
+
+  windows:
+    needs: validate
+    uses: ./.github/workflows/windows.yml
+
+  draft:
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: mochi-player-macos
+          path: macos-artifact
+      - uses: actions/download-artifact@v5
+        with:
+          name: mochi-player-windows-x64
+          path: windows-artifact
+      - name: Package and verify downloads
+        run: |
+          awk '/^## / {if (++section == 2) exit; next} section && NF {found=1} section {print} END {exit !found}' CHANGELOG.md > notes.md
+          mkdir dist
+          base="Mochi-Player-${GITHUB_REF_NAME#v}"
+          # 保留 ditto 生成的原包，避免破坏 macOS 框架链接和执行权限。
+          mv macos-artifact/mochi-player-macos.zip "dist/$base-macOS.zip"
+          unzip -tq "dist/$base-macOS.zip"
+          test -f windows-artifact/mochi_player.exe
+          test -f windows-artifact/flutter_windows.dll
+          test -d windows-artifact/data
+          (cd windows-artifact && zip -qr "../dist/$base-Windows-x64.zip" .)
+          cd dist
+          sha256sum *.zip > SHA256SUMS.txt
+      - name: Create draft for manual testing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "Mochi Player $GITHUB_REF_NAME" --notes-file notes.md dist/*

@@ -6,7 +6,7 @@
 
 - 平台：macOS 12.0 及以上、Windows x64
 - 许可：GPL-3.0-or-later（名称与 Logo 适用独立品牌政策）
-- 价格：免费开源，当前仅提供开发预览构建，尚未发布正式 Release
+- 价格：免费开源
 - 语言：简体中文界面
 
 ## 媒体库
@@ -40,5 +40,6 @@
 - [源代码仓库](https://github.com/sen-to/mochi_player)
 - [开发文档](https://github.com/sen-to/mochi_player/blob/master/docs/README.md)
 - [问题反馈](https://github.com/sen-to/mochi_player/issues)
-- [macOS 构建](https://github.com/sen-to/mochi_player/actions/workflows/macos.yml)
-- [Windows 构建](https://github.com/sen-to/mochi_player/actions/workflows/windows.yml)
+- [发布版本](https://github.com/sen-to/mochi_player/releases)
+- [macOS 开发构建](https://github.com/sen-to/mochi_player/actions/workflows/macos.yml)
+- [Windows 开发构建](https://github.com/sen-to/mochi_player/actions/workflows/windows.yml)
